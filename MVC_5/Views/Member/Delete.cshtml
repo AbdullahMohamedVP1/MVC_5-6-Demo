@@ -1,0 +1,24 @@
+﻿@model MemberViewModel
+@{
+    ViewData["Title"] = "Delete member";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Delete member</h1>
+        <p class="page-sub">This can't be undone. A member with a current or upcoming membership can't be deleted.</p>
+    </div>
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="card-r form-card">
+    <div class="info-grid">
+        <div class="info-item"><div class="info-label">Name</div><div class="info-value">@Model.Name</div></div>
+        <div class="info-item"><div class="info-label">Email</div><div class="info-value">@Model.Email</div></div>
+        <div class="info-item"><div class="info-label">Phone</div><div class="info-value">@Model.Phone</div></div>
+        <div class="info-item"><div class="info-label">Gender</div><div class="info-value">@Model.Gender</div></div>
+    </div>
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-soft-danger"><i class="bi bi-trash3"></i> Delete</button>
+    </div>
+</form>

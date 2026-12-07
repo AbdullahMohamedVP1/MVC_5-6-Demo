@@ -1,4 +1,4 @@
-namespace MVC_5.Models
+namespace MVC_Demo_S04.Models
 {
     public class ErrorViewModel
     {

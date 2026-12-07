@@ -1,8 +1,8 @@
+using MVC_Demo_S04.Models;
 using Microsoft.AspNetCore.Mvc;
-using MVC_5.Models;
 using System.Diagnostics;
 
-namespace MVC_5.Controllers
+namespace MVC_Demo_S04.Controllers
 {
     public class HomeController : Controller
     {
