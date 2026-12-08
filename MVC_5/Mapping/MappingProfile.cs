@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using MVC_Demo_S04.ViewModels.Trainers;
 using MVC_Demo_S04.Entites;
 using MVC_Demo_S04.ViewModels.Members;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -27,6 +28,13 @@ namespace MVC_Demo_S04.Mapping
             // Edit (POST): UpdateMemberViewModel -> existing Member
             CreateMap<UpdateMemberViewModel, Member>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
+                {
+                    BuildingNumber = src.BuildingNumber,
+                    City = src.City,
+                    Street = src.Street
+                }));
+            CreateMap<CreateTrainerViewModel, Trainer>()
                 .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
                 {
                     BuildingNumber = src.BuildingNumber,
