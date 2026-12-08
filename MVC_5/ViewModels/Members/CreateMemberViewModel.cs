@@ -5,6 +5,19 @@ namespace MVC_Demo_S04.ViewModels.Members
 {
     public class CreateMemberViewModel
     {
+        private IFormFile? photoFile;
+        private IFormFile photoFile1 = default!;
+
+        public IFormFile GetPhotoFile()
+        {
+            return photoFile1;
+        }
+
+        public void SetPhotoFile(IFormFile value)
+        {
+            photoFile1 = value;
+        }
+
         [Required(ErrorMessage = "Name is required")]
         [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Name can only contains letters")]
@@ -44,6 +57,6 @@ namespace MVC_Demo_S04.ViewModels.Members
         public string Street { get; set; } = default!;
 
         [Display(Name = "Profile photo")]
-        public IFormFile? PhotoFile { get; set; }
+        public IFormFile? PhotoFile { get => photoFile; set => photoFile = value; }
     }
 }
