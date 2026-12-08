@@ -1,4 +1,5 @@
 ﻿@model UpdateMemberViewModel
+
 @{
     ViewData["Title"] = "Edit member";
 }
@@ -6,43 +7,27 @@
 <div class="page-head">
     <div>
         <h1 class="page-title">Edit member</h1>
-        <p class="page-sub">Update the member's information.</p>
+        <p class="page-sub">Update contact details for <strong>@Model.Name</strong>. The name can't be changed.</p>
     </div>
 </div>
 
-<form asp-action="Edit" asp-route-id="@Model.Id" method="post"  class="card-r form-card">
+<form asp-action="Edit" method="post" class="card-r form-card">
+    <input type="hidden" asp-for="Name" />
     <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
     <div class="form-section">
-        <h2 class="form-section-title">Personal info</h2>
+        <h2 class="form-section-title">Contact</h2>
         <p class="form-section-hint">Email and phone must be unique.</p>
         <div class="form-grid">
-            <div class="field full">
-                <label asp-for="Name">Full name</label>
-                <input asp-for="Name" class="input-r" placeholder="e.g. Ahmed Hassan" />
-                <span asp-validation-for="Name" class="field-error"></span>
-            </div>
             <div class="field">
                 <label asp-for="Email"></label>
-                <input asp-for="Email" class="input-r" placeholder="name@example.com" />
+                <input asp-for="Email" class="input-r" />
                 <span asp-validation-for="Email" class="field-error"></span>
             </div>
             <div class="field">
                 <label asp-for="Phone"></label>
-                <input asp-for="Phone" class="input-r" placeholder="01xxxxxxxxx" />
+                <input asp-for="Phone" class="input-r" />
                 <span asp-validation-for="Phone" class="field-error"></span>
-            </div>
-            <div class="field">
-                <label asp-for="DateOfBirth"></label>
-                <input asp-for="DateOfBirth" type="date" class="input-r" />
-                <span asp-validation-for="DateOfBirth" class="field-error"></span>
-            </div>
-            <div class="field">
-                <label>Gender</label>
-                <div class="segmented">
-                    <label><input type="radio" asp-for="Gender" value="@Gender.Male" /><span><i class="bi bi-gender-male"></i> Male</span></label>
-                    <label><input type="radio" asp-for="Gender" value="@Gender.Female" /><span><i class="bi bi-gender-female"></i> Female</span></label>
-                </div>
-                <span asp-validation-for="Gender" class="field-error"></span>
             </div>
         </div>
     </div>

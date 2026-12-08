@@ -1,5 +1,6 @@
 ﻿using MVC_Demo_S04.Entites.Enums;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 
 namespace MVC_Demo_S04.ViewModels.Members
 {
@@ -40,5 +41,6 @@ namespace MVC_Demo_S04.ViewModels.Members
         [StringLength(150, MinimumLength = 2, ErrorMessage = "Street must be between 2 and 150")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Street can only contains letters and spaces")]
         public string Street { get; set; } = default!;
+        public IFormFile? PhotoFile { get; set; }
     }
 }
