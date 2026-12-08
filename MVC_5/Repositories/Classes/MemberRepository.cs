@@ -57,8 +57,8 @@ namespace MVC_Demo_S04.Repositories.Classes
             }
             catch (DbUpdateException ex)
             {
-                Console.WriteLine($"{ex}");
-                return 0;
+                throw new Exception(
+                    ex.InnerException?.Message ?? ex.Message, ex);
             }
         }
     }

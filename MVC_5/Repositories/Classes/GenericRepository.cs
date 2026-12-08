@@ -53,5 +53,14 @@ namespace MVC_Demo_S04.Repositories.Classes
                 return 0;
             }
         }
+
+        public async Task<int> CountAsync(
+    Expression<Func<T, bool>>? predicate = null,
+    CancellationToken ct = default)
+        {
+            return predicate == null
+                ? await _dbSet.CountAsync(ct)
+                : await _dbSet.CountAsync(predicate, ct);
+        }
     }
 }

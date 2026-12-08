@@ -11,5 +11,8 @@ namespace MVC_Demo_S04.Repositories.Interfaces
         Task<int> AddAsync(T entity, CancellationToken ct = default);
         Task<int> UpdateAsync(CancellationToken ct = default);
         Task<int> DeleteAsync(T entity, CancellationToken ct = default);
+        Task<int> CountAsync(
+        Expression<Func<T, bool>>? predicate = null,
+        CancellationToken ct = default);
     }
 }

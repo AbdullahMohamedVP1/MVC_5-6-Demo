@@ -10,6 +10,8 @@ namespace MVC_Demo_S04.ViewModels.Members
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Name can only contains letters")]
         public string Name { get; set; } = default!;
 
+        [Required(ErrorMessage = "Email is required")]
+        [EmailAddress(ErrorMessage = "Enter a valid email")]
         public string Email { get; set; } = default!;
 
         [Required(ErrorMessage = "Phone is required")]

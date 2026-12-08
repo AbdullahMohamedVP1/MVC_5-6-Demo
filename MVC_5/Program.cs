@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using MVC_Demo_S04.Services.Classes;
-using MVC_Demo_S04.Services.Interfaces;
 using MVC_Demo_S04.Contexts;
+using MVC_Demo_S04.Mapping;
 using MVC_Demo_S04.Repositories.Classes;
 using MVC_Demo_S04.Repositories.Interfaces;
-using MVC_Demo_S04.Mapping;
+using MVC_Demo_S04.Services.Classes;
+using MVC_Demo_S04.Services.Interfaces;
 
 namespace MVC_Demo_S04
 {
@@ -42,7 +42,8 @@ namespace MVC_Demo_S04
             builder.Services.AddScoped<IMembershipService, MembershipService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped<ISessionService, SessionService>();
-
+            builder.Services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
+            builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
 
             var app = builder.Build();
 
