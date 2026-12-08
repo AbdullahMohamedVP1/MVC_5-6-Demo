@@ -40,6 +40,7 @@ namespace MVC_Demo_S04
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped<ISessionService, SessionService>();
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
 
 
             var app = builder.Build();

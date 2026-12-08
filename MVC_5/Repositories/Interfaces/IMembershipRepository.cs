@@ -3,10 +3,15 @@ using System.Linq.Expressions;
 
 namespace MVC_Demo_S04.Repositories.Interfaces
 {
-    public interface IMembershipRepository
+    public interface IMembershipRepository : IGenericRepository<Membership>
     {
-        Task<bool> AnyAsync(Expression<Func<Membership, bool>> predicate, CancellationToken ct = default);
-        Task<IEnumerable<Membership>> GetAllWithMemberAndPlanAsync(CancellationToken ct = default);
-        Task<int> AddAsync(Membership entity, CancellationToken ct = default);
+        Task<List<Membership>> GetAlLMemberShipsWithMemberAndPLanAsync(
+            Expression<Func<Membership, bool>>? filter = null,
+            CancellationToken ct = default);
+
+        Task<DateTime?> GetLatestEndDateAsync(
+            int memberId,
+            DateTime now,
+            CancellationToken ct = default);
     }
 }

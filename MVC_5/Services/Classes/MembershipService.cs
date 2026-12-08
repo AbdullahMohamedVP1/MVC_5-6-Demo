@@ -22,7 +22,7 @@ namespace MVC_Demo_S04.Services.Classes
 
         public async Task<IEnumerable<MembershipViewModel>> GetAllMembershipsAsync(CancellationToken ct = default)
         {
-            var memberships = await _membershipRepository.GetAllWithMemberAndPlanAsync(ct);
+            var memberships = await _membershipRepository.GetAlLMemberShipsWithMemberAndPLanAsync(null, ct);
 
             return memberships.Select(ms => new MembershipViewModel
             {

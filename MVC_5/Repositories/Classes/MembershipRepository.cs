@@ -6,41 +6,36 @@ using System.Linq.Expressions;
 
 namespace MVC_Demo_S04.Repositories.Classes
 {
-    public class MembershipRepository : IMembershipRepository
+    public class MembershipRepository : GenericRepository<Membership>, IMembershipRepository
     {
         private readonly GymDbContext _dbContext;
 
-        public MembershipRepository(GymDbContext dbContext)
+        public MembershipRepository(GymDbContext dbContext) : base(dbContext)
         {
             _dbContext = dbContext;
         }
 
-        public async Task<bool> AnyAsync(Expression<Func<Membership, bool>> predicate, CancellationToken ct = default)
+        public async Task<List<Membership>> GetAlLMemberShipsWithMemberAndPLanAsync(
+            Expression<Func<Membership, bool>>? filter = null,
+            CancellationToken ct = default)
         {
-            return await _dbContext.Memberships.AnyAsync(predicate, ct);
-        }
-
-        public async Task<IEnumerable<Membership>> GetAllWithMemberAndPlanAsync(CancellationToken ct = default)
-        {
-            return await _dbContext.Memberships.AsNoTracking()
+            var query = _dbContext.Memberships.AsNoTracking()
                 .Include(ms => ms.Member)
                 .Include(ms => ms.Plan)
-                .OrderByDescending(ms => ms.StartDate)
-                .ToListAsync(ct);
+                .AsQueryable();
+
+            if (filter is not null)
+                query = query.Where(filter);
+
+            return await query.OrderByDescending(ms => ms.StartDate).ToListAsync(ct);
         }
 
-        public async Task<int> AddAsync(Membership entity, CancellationToken ct = default)
+        public async Task<DateTime?> GetLatestEndDateAsync(int memberId, DateTime now, CancellationToken ct = default)
         {
-            _dbContext.Memberships.Add(entity);
-            try
-            {
-                return await _dbContext.SaveChangesAsync(ct);
-            }
-            catch (DbUpdateException ex)
-            {
-                Console.WriteLine($"{ex}");
-                return 0;
-            }
+            // Latest end date among the member's current/upcoming memberships (null if none)
+            return await _dbContext.Memberships.AsNoTracking()
+                .Where(ms => ms.MemberId == memberId && ms.EndDate > now)
+                .MaxAsync(ms => (DateTime?)ms.EndDate, ct);
         }
     }
 }

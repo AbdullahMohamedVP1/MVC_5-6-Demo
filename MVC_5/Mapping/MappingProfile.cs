@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
-using MVC_Demo_S04.ViewModels.Trainers;
 using MVC_Demo_S04.Entites;
 using MVC_Demo_S04.ViewModels.Members;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+using MVC_Demo_S04.ViewModels.Memberships;
+using MVC_Demo_S04.ViewModels.Trainers;
 
 namespace MVC_Demo_S04.Mapping
 {
@@ -34,6 +34,12 @@ namespace MVC_Demo_S04.Mapping
                     City = src.City,
                     Street = src.Street
                 }));
+
+            // Dropdowns
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+
+            // Trainer
             CreateMap<CreateTrainerViewModel, Trainer>()
                 .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
                 {
