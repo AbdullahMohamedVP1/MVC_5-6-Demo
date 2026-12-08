@@ -63,5 +63,19 @@ namespace MVC_Demo_S04.Controllers
             ViewBag.Plans = new SelectList(plans, "Id", "Name");
             ViewBag.Members = new SelectList(members, "Id", "Name");
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Cancel(int memberId, CancellationToken ct)
+        {
+            var result = await _membershipService.CancelMembershipAsync(memberId, ct);
+
+            if (result)
+                TempData["SuccessMessage"] = "Membership cancelled successfully";
+            else
+                TempData["ErrorMessage"] = "Membership can not be cancelled";
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

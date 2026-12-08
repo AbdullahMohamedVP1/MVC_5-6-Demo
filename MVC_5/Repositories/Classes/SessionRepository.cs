@@ -5,11 +5,11 @@ using MVC_Demo_S04.Repositories.Interfaces;
 
 namespace MVC_Demo_S04.Repositories.Classes
 {
-    public class SessionRepository : ISessionRepository
+    public class SessionRepository : GenericRepository<Session>, ISessionRepository
     {
         private readonly GymDbContext _dbContext;
 
-        public SessionRepository(GymDbContext dbContext)
+        public SessionRepository(GymDbContext dbContext) : base(dbContext)
         {
             _dbContext = dbContext;
         }
@@ -19,19 +19,5 @@ namespace MVC_Demo_S04.Repositories.Classes
                 .Include(s => s.Trainer)
                 .OrderBy(s => s.StartDate)
                 .ToListAsync(ct);
-
-        public async Task<int> AddAsync(Session entity, CancellationToken ct = default)
-        {
-            _dbContext.Sessions.Add(entity);
-            try
-            {
-                return await _dbContext.SaveChangesAsync(ct);
-            }
-            catch (DbUpdateException ex)
-            {
-                Console.WriteLine($"{ex}");
-                return 0;
-            }
-        }
     }
 }

@@ -1,14 +1,14 @@
-﻿using MVC_Demo_S04.ViewModels.Members;
-
-namespace MVC_Demo_S04.ViewModels.Members
+﻿namespace MVC_Demo_S04.ViewModels.Memberships
 {
-    public class MemberDetailsViewModel : MemberViewModel
+    public class MembershipViewModel
     {
-        public string DateOfBirth { get; set; } = default!;
-        public string Address { get; set; } = default!;
-        public string? PlanName { get; set; }
-        public string? MembershipStatus { get; set; }
-        public string? MembershipStartDate { get; set; }
-        public string? MembershipEndDate { get; set; }
+        public int Id { get; set; }
+        public int MemberId { get; set; }
+        public string MemberName { get; set; } = default!;
+        public string PlanName { get; set; } = default!;
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public string Status { get; set; } = default!;
+        public int RemainingDays { get; set; }
     }
 }

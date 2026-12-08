@@ -1,4 +1,5 @@
-﻿using MVC_Demo_S04.ViewModels.Members;
+﻿using MVC_Demo_S04.Services.Classes;
+using MVC_Demo_S04.ViewModels.Members;
 
 namespace MVC_Demo_S04.Services.Interfaces
 {

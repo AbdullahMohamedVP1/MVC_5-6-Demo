@@ -2,9 +2,8 @@
 
 namespace MVC_Demo_S04.Repositories.Interfaces
 {
-    public interface ISessionRepository
+    public interface ISessionRepository : IGenericRepository<Session>
     {
         Task<IEnumerable<Session>> GetAllWithTrainerAsync(CancellationToken ct = default);
-        Task<int> AddAsync(Session entity, CancellationToken ct = default);
     }
 }
